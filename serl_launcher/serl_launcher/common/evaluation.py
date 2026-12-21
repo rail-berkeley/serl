@@ -121,7 +121,6 @@ def evaluate_gc(
         while not done:
             action = policy_fn(observation, goal)
             next_observation, r, terminated, truncated, info = env.step(action)
-            goal = info["goal"]
             done = terminated or truncated
             transition = dict(
                 observation=observation,
@@ -133,6 +132,7 @@ def evaluate_gc(
                 info=info,
             )
 
+            goal = info["goal"]
             add_to(stats, flatten(filter_info(info)))
 
             if return_trajectories:
